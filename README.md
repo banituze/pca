@@ -1,14 +1,14 @@
-# Mauritius Reservoir Storage Behaviour Analysis
+<h1 align="center">Mauritius Reservoir Storage Behaviour Analysis</h1>
 
 A reproducible principal component analysis of Mauritius' seven major reservoirs, based on official monthly water storage statistics for 2024–2025.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2)
 
-## Research question
+<h2 align="center">Research question</h2>
 
 Can seven monthly reservoir storage series be represented by fewer principal components without losing most of their variation?
 
-## Results
+<h2 align="center">Results</h2>
 
 | Measure | Result |
 |---|---:|
@@ -23,7 +23,7 @@ Can seven monthly reservoir storage series be represented by fewer principal com
 | Features retained | 2 of 7 |
 | Dimensionality reduction | 71.43% |
 
-## Data
+<h2 align="center">Data</h2>
 
 Statistics Mauritius, *Energy and Water Statistics – Year 2025*, Issue 1929, released 5 June 2026. Table 14, printed pp. 20–21, is sourced from the Water Resources Commission. The 2025 figures are provisional.
 
@@ -33,7 +33,7 @@ The long-form CSV preserves mean, minimum, maximum, capacity, historical normal 
 
 Date and month are observation labels. Reservoir names are pivoted into seven distinct features rather than treated as ordinal codes. The seven mean-storage features are complete; a median-imputation step applies only if a monthly PCA feature is missing, and reports zero imputations for this dataset. The official all-reservoir aggregate is context, not an eighth feature.
 
-## Mathematics
+<h2 align="center">Mathematics</h2>
 
 Let $X \in \mathbb{R}^{24 \times 7}$ be the matrix of monthly reservoir storage percentages, where $n = 24$ and $d = 7$.
 
@@ -117,33 +117,33 @@ $$
 
 The notebook checks orthogonality, the eigenpair equation, trace, score variance, covariance symmetry and reconstruction loss.
 
-## Worked example
+<h2 align="center">Worked example</h2>
 
 ![AI-generated handwritten-style illustration of centered-only PCA using Mare aux Vacoas and La Ferme measurements from January–March 2024](https://iili.io/onSJJ24.webp)
 
-## What the results show
+<h2 align="center">What the results show</h2>
 
 - PC₁ explains 82.82% and its seven correlation loadings share a sign. PC₂ explains 11.26% and contrasts La Nicolière and La Ferme with Mare Longue and Mare aux Vacoas.
 - Two components reach the 90% target. A 95% target would require three. The two-component approximation loses 5.92% of standardized variance, not 5.92% of the actual water volume.
 - Reconstruction RMSE varies by reservoir: La Nicolière (7.68 percentage points) and La Ferme (7.38) have larger errors than the other five. Exact storage levels are still required for water-allocation decisions.
 - The mean of the official all-reservoir monthly series declined from 80.33% in 2024 to 70.14% in 2025 (−10.18 percentage points, using unrounded means).
 
-## Performance
+<h2 align="center">Performance</h2>
 
 A seeded 50,000 × 7 synthetic matrix tests covariance at scale. Seven timed repetitions compare the median execution time of `np.cov` and chunked covariance. The maximum numerical difference is within floating-point precision. With 5,000-row blocks, temporary centered-array storage falls from 2.80 MB to 0.28 MB; the input array is still held in memory. Speed varies with hardware.
 
-## Implementation
+<h2 align="center">Implementation</h2>
 
 PCA is implemented from scratch with **NumPy**. The notebook explicitly computes standardization, sample covariance, eigenpairs, explained variance, component selection, projection and reconstruction. Matplotlib handles visualization, and Python's standard library handles file selection and timing. No pandas, scikit-learn or SciPy is used.
 
 The analytical dependencies in `requirements.txt` are:
 
-```
+```text
 numpy
 matplotlib
 ```
 
-## Limitations
+<h2 align="center">Limitations</h2>
 
 - This study covers 24 monthly observations from January 2024 to December 2025. It describes changes over this period but does not establish long-term trends. The 2025 figures are provisional.
 - Median imputation can retain observations with incomplete measurements, but imputed values remain estimates. No monthly storage measurements required imputation in this dataset. The 48 missing historical normals remain unfilled.
@@ -152,11 +152,11 @@ matplotlib
 - Component scores summarize multiple original reservoir measurements. After projection, the original feature-level detail is less directly visible.
 - The PC1–PC2 visualization shows both retained components, representing 94.08% of total standardized variance. The remaining five components account for 5.92%.
 
-## Run
+<h2 align="center">Run</h2>
 
-### Local execution
+<h3 align="center">Local execution</h3>
 
-```
+```bash
 git clone https://github.com/banituze/pca.git
 cd pca
 python3 -m venv .venv
@@ -166,20 +166,20 @@ python -m pip install -r requirements.txt
 
 Open `notebook.ipynb` in your preferred Jupyter environment and run all cells from the repository root. If JupyterLab is not already installed, install and launch it separately:
 
-```
+```bash
 python -m pip install jupyterlab
 jupyter lab
 ```
 
 The bundled long-form CSV in `data/` is used automatically when available. The wide CSV is provided for reference; it is not required to run PCA.
 
-### Google Colab
+<h3 align="center">Google Colab</h3>
 
-Open the notebook in [Google Colab](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2) and run all cells. The notebook loads the long-form CSV directly from this GitHub repository when a local copy is unavailable. The published aggregate is included separately for context.
+Open the notebook in [Google Colab](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2) and run all cells. The notebook loads the long-form CSV directly from this GitHub repository when a local copy is unavailable.
 
-## Repository structure
+<h2 align="center">Repository structure</h2>
 
-```
+```text
 pca/
 ├── notebook.ipynb
 ├── requirements.txt
@@ -189,7 +189,7 @@ pca/
     └── mauritius_reservoir_monthly_wide_2024_2025.csv
 ```
 
-## Authors
+<h2 align="center">Authors</h2>
 
 * [**Winebald Banituze**](https://github.com/banituze)
 * [**Kevin Ikuzwe**](https://github.com/kevin-azb)
