@@ -280,7 +280,5 @@ pca/
 
 <h2 align="center">Authors</h2>
 
-<p align="center">
-  <strong><a href="https://github.com/banituze">Winebald Banituze</a></strong><br>
-  <strong><a href="https://github.com/kevin-azb">Kevin Ikuzwe</a></strong>
-</p>
+* [**Winebald Banituze**](https://github.com/banituze)
+* [**Kevin Ikuzwe**](https://github.com/kevin-azb)
