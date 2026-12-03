@@ -2,7 +2,9 @@
 
 A reproducible principal component analysis of Mauritius' seven major reservoirs, based on official monthly water storage statistics for 2024–2025.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2)
+<p align="center">
+  <a href="https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
+</p>
 
 <h2 align="center">Research question</h2>
 
@@ -10,18 +12,58 @@ Can seven monthly reservoir storage series be represented by fewer principal com
 
 <h2 align="center">Results</h2>
 
-| Measure | Result |
-|---|---:|
-| Raw reservoir-month records | 168 × 11 |
-| Monthly PCA matrix | 24 × 7 |
-| Missing historical normals | 48 |
-| Missing monthly PCA measurements | 0 |
-| PC₁ explained variance | 82.82% |
-| PC₂ explained variance | 11.26% |
-| Variance retained | **94.08%** |
-| Variance discarded | 5.92% |
-| Features retained | 2 of 7 |
-| Dimensionality reduction | 71.43% |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Measure</th>
+      <th align="right">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Raw reservoir-month records</td>
+      <td align="right">168 × 11</td>
+    </tr>
+    <tr>
+      <td align="left">Monthly PCA matrix</td>
+      <td align="right">24 × 7</td>
+    </tr>
+    <tr>
+      <td align="left">Missing historical normals</td>
+      <td align="right">48</td>
+    </tr>
+    <tr>
+      <td align="left">Missing monthly PCA measurements</td>
+      <td align="right">0</td>
+    </tr>
+    <tr>
+      <td align="left">PC₁ explained variance</td>
+      <td align="right">82.82%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₂ explained variance</td>
+      <td align="right">11.26%</td>
+    </tr>
+    <tr>
+      <td align="left">Variance retained</td>
+      <td align="right"><strong>94.08%</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Variance discarded</td>
+      <td align="right">5.92%</td>
+    </tr>
+    <tr>
+      <td align="left">Features retained</td>
+      <td align="right">2 of 7</td>
+    </tr>
+    <tr>
+      <td align="left">Dimensionality reduction</td>
+      <td align="right">71.43%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 <h2 align="center">Data</h2>
 
@@ -73,15 +115,62 @@ $$
 \lambda_1\geq\lambda_2\geq\cdots\geq\lambda_7,\qquad \sum_{i=1}^7\lambda_i=\mathrm{tr}(C)=7
 $$
 
-| Component | Eigenvalue | Explained | Cumulative |
-|---|---:|---:|---:|
-| PC₁ | 5.7974 | 82.82% | 82.82% |
-| PC₂ | 0.7880 | 11.26% | 94.08% |
-| PC₃ | 0.3263 | 4.66% | 98.74% |
-| PC₄ | 0.0512 | 0.73% | 99.47% |
-| PC₅ | 0.0249 | 0.36% | 99.83% |
-| PC₆ | 0.0094 | 0.13% | 99.96% |
-| PC₇ | 0.0027 | 0.04% | 100.00% |
+<div align="center">
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Component</th>
+      <th align="right">Eigenvalue</th>
+      <th align="right">Explained</th>
+      <th align="right">Cumulative</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">PC₁</td>
+      <td align="right">5.7974</td>
+      <td align="right">82.82%</td>
+      <td align="right">82.82%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₂</td>
+      <td align="right">0.7880</td>
+      <td align="right">11.26%</td>
+      <td align="right">94.08%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₃</td>
+      <td align="right">0.3263</td>
+      <td align="right">4.66%</td>
+      <td align="right">98.74%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₄</td>
+      <td align="right">0.0512</td>
+      <td align="right">0.73%</td>
+      <td align="right">99.47%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₅</td>
+      <td align="right">0.0249</td>
+      <td align="right">0.36%</td>
+      <td align="right">99.83%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₆</td>
+      <td align="right">0.0094</td>
+      <td align="right">0.13%</td>
+      <td align="right">99.96%</td>
+    </tr>
+    <tr>
+      <td align="left">PC₇</td>
+      <td align="right">0.0027</td>
+      <td align="right">0.04%</td>
+      <td align="right">100.00%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 **5 - Explained variance and selection**
 
@@ -191,5 +280,7 @@ pca/
 
 <h2 align="center">Authors</h2>
 
-* [**Winebald Banituze**](https://github.com/banituze)
-* [**Kevin Ikuzwe**](https://github.com/kevin-azb)
+<p align="center">
+  <strong><a href="https://github.com/banituze">Winebald Banituze</a></strong><br>
+  <strong><a href="https://github.com/kevin-azb">Kevin Ikuzwe</a></strong>
+</p>
