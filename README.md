@@ -2,6 +2,8 @@
 
 A reproducible principal component analysis of Mauritius' seven major reservoirs, based on official monthly water storage statistics for 2024–2025.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2)
+
 ## Research question
 
 Can seven monthly reservoir storage series be represented by fewer principal components without losing most of their variation?
@@ -113,11 +115,11 @@ $$
 \frac{\|Z-Y_rP_r^\top\|_F^2}{\|Z\|_F^2}=1-\sum_{i=1}^k r_i\approx0.0592
 $$
 
-The notebook checks orthogonality, the eigenpair equation, trace, score variance, covariance symmetry and reconstruction loss. No scikit-learn, pandas or SciPy is used; Matplotlib renders the figures.
+The notebook checks orthogonality, the eigenpair equation, trace, score variance, covariance symmetry and reconstruction loss.
 
 ## Worked example
 
-![Worked PCA calculation](https://iili.io/onkpYfp.webp)
+![AI-generated handwritten-style illustration of centered-only PCA using Mare aux Vacoas and La Ferme measurements from January–March 2024](https://iili.io/onSJJ24.webp)
 
 ## What the results show
 
@@ -126,25 +128,58 @@ The notebook checks orthogonality, the eigenpair equation, trace, score variance
 - Reconstruction RMSE varies by reservoir: La Nicolière (7.68 percentage points) and La Ferme (7.38) have larger errors than the other five. Exact storage levels are still required for water-allocation decisions.
 - The mean of the official all-reservoir monthly series declined from 80.33% in 2024 to 70.14% in 2025 (−10.18 percentage points, using unrounded means).
 
-The study is exploratory: 24 monthly observations, seasonal dependence and provisional 2025 values. PCA describes linear co-variation, not causation or future storage. The group should verify and express its own assignment interpretations.
-
 ## Performance
 
 A seeded 50,000 × 7 synthetic matrix tests covariance at scale. Seven timed repetitions compare the median execution time of `np.cov` and chunked covariance. The maximum numerical difference is within floating-point precision. With 5,000-row blocks, temporary centered-array storage falls from 2.80 MB to 0.28 MB; the input array is still held in memory. Speed varies with hardware.
 
+## Implementation
+
+PCA is implemented from scratch with **NumPy**. The notebook explicitly computes standardization, sample covariance, eigenpairs, explained variance, component selection, projection and reconstruction. Matplotlib handles visualization, and Python's standard library handles file selection and timing. No pandas, scikit-learn or SciPy is used.
+
+The analytical dependencies in `requirements.txt` are:
+
+```
+numpy
+matplotlib
+```
+
+## Limitations
+
+- This study covers 24 monthly observations from January 2024 to December 2025. It describes changes over this period but does not establish long-term trends. The 2025 figures are provisional.
+- Median imputation can retain observations with incomplete measurements, but imputed values remain estimates. No monthly storage measurements required imputation in this dataset. The 48 missing historical normals remain unfilled.
+- Standardization equalizes sample variance across features; it does not remove skewness or outliers.
+- PCA captures linear directions of variance and does not establish causal relationships.
+- Component scores summarize multiple original reservoir measurements. After projection, the original feature-level detail is less directly visible.
+- The PC1–PC2 visualization shows both retained components, representing 94.08% of total standardized variance. The remaining five components account for 5.92%.
+
 ## Run
 
-```bash
+### Local execution
+
+```
 git clone https://github.com/banituze/pca.git
 cd pca
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Open `notebook.ipynb` in an existing Jupyter environment and run all cells. In Google Colab, open the notebook and run all cells. The notebook reads the CSVs in `data/` when available, or uses the Google Drive download links.
+Open `notebook.ipynb` in your preferred Jupyter environment and run all cells from the repository root. If JupyterLab is not already installed, install and launch it separately:
+
+```
+python -m pip install jupyterlab
+jupyter lab
+```
+
+The bundled long-form CSV in `data/` is used automatically when available. The wide CSV is provided for reference; it is not required to run PCA.
+
+### Google Colab
+
+Open the notebook in [Google Colab](https://colab.research.google.com/drive/1QHv2MdJfkUNupQHUGMqw9dYct0OZpaX2) and run all cells. The notebook loads the long-form CSV directly from this GitHub repository when a local copy is unavailable. The published aggregate is included separately for context.
 
 ## Repository structure
 
-```text
+```
 pca/
 ├── notebook.ipynb
 ├── requirements.txt
