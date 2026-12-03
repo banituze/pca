@@ -68,7 +68,7 @@ u_i=\frac{v_i}{\|v_i\|_2},\qquad Cu_i=\lambda_i u_i
 $$
 
 $$
-\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_7,\qquad \sum_{i=1}^7\lambda_i=\operatorname{tr}(C)=7
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_7,\qquad \sum_{i=1}^7\lambda_i=\mathrm{tr}(C)=7
 $$
 
 | Component | Eigenvalue | Explained | Cumulative |
@@ -88,8 +88,10 @@ r_i=\frac{\lambda_i}{\sum_{j=1}^{7}\lambda_j},\qquad \mathrm{EV}_i=100r_i\%
 $$
 
 $$
-k=\min\left\{m:\sum_{i=1}^{m}r_i\geq0.90\right\}=2
+\sum_{i=1}^{k-1}r_i \lt 0.90 \leq \sum_{i=1}^{k}r_i,\qquad k=2
 $$
+
+Here, $k$ is the smallest number of components that reaches the 90% cumulative variance target.
 
 **6 - Projection and dimensionality reduction**
 
@@ -115,7 +117,7 @@ The notebook checks orthogonality, the eigenpair equation, trace, score variance
 
 ## Worked example
 
-![Worked PCA calculation (Worked PCA calculation)](https://iili.io/onkpYfp.webp)
+![Worked PCA calculation](https://iili.io/onkpYfp.webp)
 
 ## What the results show
 
@@ -132,7 +134,7 @@ A seeded 50,000 × 7 synthetic matrix tests covariance at scale. Seven timed rep
 
 ## Run
 
-```
+```bash
 git clone https://github.com/banituze/pca.git
 cd pca
 python -m pip install -r requirements.txt
@@ -142,7 +144,7 @@ Open `notebook.ipynb` in an existing Jupyter environment and run all cells. In G
 
 ## Repository structure
 
-```
+```text
 pca/
 ├── notebook.ipynb
 ├── requirements.txt
